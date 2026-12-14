@@ -91,7 +91,14 @@ def capture_gui_screenshot(out_path: Path) -> None:
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(description="运行 A* 图搜索对照实验")
+    parser.add_argument("--screenshot", action="store_true", help="截取 Tkinter 可视化界面到当前目录")
+    args = parser.parse_args()
+
     print_grid_experiments()
     print_puzzle_experiments()
-    out = Path(r"C:\Users\point\.gemini\antigravity\brain\728ce7f2-c4c3-49e4-86b6-f29b3b7e2a04\scratch\astar_ui.png")
-    capture_gui_screenshot(out)
+    if args.screenshot:
+        out = Path(__file__).resolve().parent / "astar_ui.png"
+        capture_gui_screenshot(out)
